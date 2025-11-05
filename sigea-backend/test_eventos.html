@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prueba de Eventos</title>
+</head>
+<body>
+  <h2>Crear evento (solo administrador)</h2>
+  <form id="eventoForm">
+    <input type="text" id="titulo" placeholder="Título" required><br>
+    <input type="date" id="fecha" required><br>
+    <input type="time" id="hora" required><br>
+    <input type="text" id="lugar" placeholder="Lugar" required><br>
+    <input type="number" id="cupo" placeholder="Cupo máximo" required><br>
+    <textarea id="descripcion" placeholder="Descripción"></textarea><br>
+    <input type="text" id="token" placeholder="Pega aquí tu token JWT" required><br>
+    <button type="submit">Crear evento</button>
+  </form>
+
+  <pre id="output"></pre>
+
+  <script>
+    const form = document.getElementById('eventoForm');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        titulo: document.getElementById('titulo').value,
+        descripcion: document.getElementById('descripcion').value,
+        fecha: document.getElementById('fecha').value,
+        hora: document.getElementById('hora').value,
+        lugar: document.getElementById('lugar').value,
+        cupo_max: document.getElementById('cupo').value
+      };
+
+      const token = document.getElementById('token').value;
+
+      const res = await fetch('http://localhost:4000/api/eventos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      output.textContent = JSON.stringify(result, null, 2);
+    });
+  </script>
+</body>
+</html>
